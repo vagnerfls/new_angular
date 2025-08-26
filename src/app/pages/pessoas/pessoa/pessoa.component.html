@@ -1,0 +1,124 @@
+<!-- app.component.html -->
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">{{title}}</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+
+<div class="modal-body">
+<div class="container mt-5">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- CPF -->
+        <div class="col-md-6 form-group">
+          <sfz-input-cpf formControlName="cpf" [isRequired]="false"></sfz-input-cpf>
+        </div>
+  
+        <!-- CNPJ -->
+        <div class="col-md-6 form-group">
+          <sfz-input-cnpj formControlName="cnpj" [isRequired]="false"></sfz-input-cnpj>
+        </div>
+  
+        <!-- Nome -->
+        <div class="col-md-6 form-group">
+          <sfz-input-text 
+            formControlName="nome" 
+            [label]="'Nome'" 
+            [isRequired]="false" 
+            [minLength]="10" 
+            [maxLength]="20" 
+            [placeholder]="'Nome Completo'"
+          ></sfz-input-text>
+        </div>
+  
+        <!-- Idade -->
+        <div class="col-md-6 form-group">
+          <sfz-input-number 
+            formControlName="idade" 
+            [label]="'Idade:'" 
+            [isRequired]="true"
+          ></sfz-input-number>
+        </div>
+  
+        <!-- Email -->
+        <div class="col-md-6 form-group">
+          <sfz-input-email formControlName="email" [isRequired]="false"></sfz-input-email>
+        </div>
+  
+        <!-- Telefone -->
+        <div class="col-md-6 form-group">
+          <sfz-input-phone formControlName="telefone" [isRequired]="false"></sfz-input-phone>
+        </div>
+  
+        <!-- Seleção -->
+        <div class="col-md-6 form-group">
+          <sfz-input-select 
+            [label]="'Selecione uma opção'"
+            [isDisabled]="false"
+            [options]="options"
+            [isRequired]="true"
+            formControlName="opcaoSelect"
+          ></sfz-input-select>
+        </div>
+  
+        <!-- Rádio -->
+        <div class="col-md-6 form-group">
+          <sfz-input-radio 
+            [options]="options" 
+            label="Escolha uma opção"
+            name="opcaoRadio"
+            [isRequired]="true"
+            formControlName="opcaoRadio"
+          ></sfz-input-radio>
+        </div>
+  
+        <!-- Checkbox -->
+        <div class="col-md-6 form-group">
+          <sfz-input-check 
+            [options]="options" 
+            label="Escolha uma opção"
+            name="opcaoCheckbox"
+            [isRequired]="false"
+            formControlName="opcaoCheckbox"
+          ></sfz-input-check>
+        </div>
+  
+        <!-- Descrição da Função -->
+        <div class="col-md-6 form-group">
+          <sfz-input-text-area 
+            formControlName="textoArea" 
+            [label]="'Descrição da Função:'" 
+            [isRequired]="false"
+            [placeholder]="'Descreva a função do colaborador'"
+            [maxLength]="100"
+          ></sfz-input-text-area>
+        </div>
+  
+        <!-- Salário -->
+        <div class="col-md-6 form-group">
+          <sfz-input-money 
+            formControlName="salario" 
+            [label]="'Valor Pago:'" 
+            [isRequired]="true" 
+            [isError]="form.get('salario')?.hasError('max')"
+          ></sfz-input-money>
+          <div *ngIf="form.get('salario')?.hasError('max')" class="error-message">
+            <small>Valor não pode ser maior que R$ 5000,00</small>
+          </div>
+        </div>
+  
+        <!-- Data/Hora -->
+        <div class="col-md-6 form-group">
+          <sfz-input-datetime 
+            formControlName="data" 
+            [isRequired]="false"
+          ></sfz-input-datetime>
+        </div>
+  
+        <!-- Botão de Envio -->
+        <div class="col-12 text-center">
+          <button type="submit" class="btn btn-primary" [disabled]="!form.valid">Enviar</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

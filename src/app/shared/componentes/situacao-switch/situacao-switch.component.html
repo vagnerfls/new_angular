@@ -1,0 +1,12 @@
+<div class="form-check  form-switch">
+    <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked"
+        [checked]="item.situacao" (change)="sendData()">
+    <ng-container *ngIf="item.situacao; else inativoBadge">
+        <label class="form-check-label"
+            for="flexSwitchCheckChecked">ativo</label>
+    </ng-container>
+    <ng-template #inativoBadge>
+        <label class="form-check-label"
+            for="flexSwitchCheckChecked">inativo</label>
+    </ng-template>
+</div>

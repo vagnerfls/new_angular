@@ -1,0 +1,7 @@
+<ng-container *ngFor="let cliente of clientes">
+    <div class="form-check form-check-inline">
+      <input class="form-check-input" type="radio" name="inlineRadioOptions" id="{{cliente.nome}}"
+        value="{{cliente.nome}}" (change)="onClientChange($any($event).target.value)">
+      <label class="form-check-label" for="{{cliente.nome}}">{{cliente.nome}}</label>
+    </div>
+  </ng-container>

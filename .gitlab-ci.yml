@@ -1,0 +1,5 @@
+include:
+  - project: GSDS/automacao/templates-de-pipeline
+    file: pipelines/.pipeline-npm-with-gitops.yml
+variables:
+  PREFIX_NAMESPACE: efisco

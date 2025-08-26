@@ -1,0 +1,58 @@
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">{{title}}</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss('Cross click')"></button>
+</div>
+<div class="modal-body">
+    <sfz-alert tag="modalProdutoAlert"></sfz-alert>
+    <form [formGroup]="produtosForm" (ngSubmit)="onSubmit()">
+        <div class="row mb-3">
+            <label for="codigoProduto" class="col-form-label">Codigo do Produto:</label>
+            <div class="col-sm-12">
+                <input type="number" class="form-control" id="codigoProduto" formControlName="codigoProduto"
+                    [ngClass]="{ 'is-invalid': submitted && produtosForm.get('codigoProduto')?.errors}">
+                <div class="invalid-feedback">O campo Código é obrigatório!</div>
+            </div>
+
+        </div>
+        <div class="row mb-3">
+            <label for="nomeProduto" class="col-form-label">Nome do Produto:</label>
+            <div class="col-sm-12">
+                <input type="text" class="form-control" id="nomeProduto" formControlName="produtoName"
+                    [ngClass]="{ 'is-invalid': submitted && produtosForm.get('produtoName')?.errors}">
+                <div *ngIf="produtosForm.get('produtoName')?.errors?.['maxlength']" class="invalid-feedback">Máximos de 20 caracteres excedidos</div>
+                <div *ngIf="produtosForm.get('produtoName')?.errors?.['required']" class="invalid-feedback">O campo Nome é obrigatório!</div>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <label for="descricao" class="col-form-label">Descrição:</label>
+            <div class="col-sm-12">
+                <textarea class="form-control" id="descricao" rows="2" formControlName="descricao" [ngClass]="{ 'is-invalid': submitted && produtosForm.get('descricao')?.errors}"></textarea>
+                <div *ngIf="produtosForm.get('descricao')?.errors?.['maxlength']" class="invalid-feedback">Máximos de 100 caracteres excedidos</div>
+                <div *ngIf="produtosForm.get('descricao')?.errors?.['required']" class="invalid-feedback">O campo Descrição é obrigatório!</div>
+            </div>
+        </div>
+        <fieldset class="row mb-3">
+            <legend class="col-form-label pt-0" style="width: 20%;">Situação:</legend>
+            <div class="col-sm-6" [ngClass]="{ 'is-invalid': submitted && produtosForm.get('situacao')?.errors}">
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" value="true" name="situacao" id="flexRadioDefault2"
+                        formControlName="situacao">
+                    <label class="form-check-label" for="gridRadios1">
+                        Ativo
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="situacao" id="gridRadios2" value="false"
+                        formControlName="situacao">
+                    <label class="form-check-label" for="gridRadios2">
+                        Inativo
+                    </label>
+                </div>
+            </div>
+            <div class="invalid-feedback">O campo Situação é obrigatório!</div>
+        </fieldset>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">{{buttonFormName}}</button>
+        </div>
+    </form>
+</div>

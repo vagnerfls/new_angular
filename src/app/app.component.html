@@ -1,0 +1,12 @@
+<!-- header da aplicação -->
+<sfz-header-efisco [menu]="menu" sistema="Template"></sfz-header-efisco>
+
+<!-- tag referente a notificações de sucesso/erro -->
+<app-toasts></app-toasts>
+
+<sfz-loading-interceptor [isLoading]="sfzLoadingInterceptorService.isLoading | async"></sfz-loading-interceptor>
+
+<!-- as pages aparecerão logo abaixo na tag router-outlet, seguindo as rotas que forem definidas. -->
+<div class="container-fluid pt-3 pb-3 bg-container" id="conteudo">
+    <router-outlet></router-outlet>
+</div>

@@ -1,0 +1,51 @@
+<div class="container-fluid">
+
+    <div class="border-bottom border-primary mb-2">
+        <p class="fs-5 fw-bold pb-0 m-0">Cadastro de Produtos</p>
+    </div>
+
+    <div class="pt-2 pb-2">
+        <button class="btn btn-primary btn me-3" (click)="incluirProduto()"><i class="fas fa-plus fa-sm"></i>
+            Incluir
+        </button>
+    </div>
+
+    <sfz-alert #produtoAlert tag="produtoAlert"></sfz-alert>
+
+    <div class="pt-2">
+        
+        <ng-container *ngIf="produtoPage.content.length !== 0">
+
+            <div class="mb-2 row justify-content-between">
+
+                <div class="d-flex w-50">
+                    <label for="busca" class="col-form-label" style="width: 70px;">Busca:</label>
+                    <div class="col-sm-4 p-0 align-items-center">
+                        <input type="text" class="form-control" id="busca" placeholder="O que você busca?">
+                    </div>
+                </div>
+
+                <div class="d-flex w-50 justify-content-end">
+                    <label for="itens" class="col-form-label" style="width: 70px;">mostrar</label>
+                    <div class="col-sm-2 p-0 align-items-center">
+                        <select class="form-select" aria-label="Default select example">
+                            <option selected>10</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <label for="itens" class="col-form-label ps-2">itens por página</label>
+                </div>
+            </div>
+
+            <sfz-table [TableInfo]="tabela" [bodyObject]="produtoPage.content" ></sfz-table>
+            <div class="d-flex justify-content-center">
+                <sfz-pagination [page]="page" [pageSize]="produtoPage.page.size" [totalElements]="produtoPage.page.totalElements"
+                    (pageEmitterValue)="paginationEmitter($event)" ></sfz-pagination>
+            </div>
+
+        </ng-container>
+
+    </div>
+</div>

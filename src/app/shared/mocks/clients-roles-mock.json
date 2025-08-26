@@ -1,0 +1,27 @@
+{
+    "sistemas": [
+        {
+            "name": "GTF",
+            "isAnalista": true,
+            "isGestor": false,
+            "perfis": [],
+            "clientes": [
+                
+            ]
+        }
+    ],
+    "cliente": {
+        "sistema": "GTF",
+        "nome": "gtf-front",
+        "funcionalidades": [
+            {}
+        ]
+    },
+    "perfil": {
+        "sistema": "GTF",
+        "funcionalidades": [
+            {}
+        ],
+        "usuarios": []
+    }
+}
